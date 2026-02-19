@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis de Algoritmos - Proyecto de Grafos</title>
+<style>
+        /* Importación de fuentes elegantes y modernas */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap');
+
+        :root {
+            /* Paleta extraída de tu imagen */
+            --pearly-white: #F9F6F1;
+            --blush-pink: #E1C1B6;
+            --champagne-gold: #D6BD9F;
+            --antique-silver: #B8B2AA;
+            --warm-taupe: #8E7E73;
+            
+            /* Asignación a elementos del diseño */
+            --bg-color: var(--pearly-white);
+            --primary: var(--warm-taupe);
+            --secondary: var(--antique-silver);
+            --accent: var(--champagne-gold);
+            --text-dark: #070606; /* Un tono oscuro cálido para máxima legibilidad */
+            --surface: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            margin: 0;
+            background-color:#b8b2aa;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Títulos elegantes */
+        h1, h2, h3, .titulo-master {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* MENÚ  */
+        nav {
+            background: var(--primary); /* Warm Taupe */
+            height: 75px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(142, 126, 115, 0.15); /* Sombra cálida */
+        }
+
+        .nav-logo { 
+            font-family: 'Playfair Display', serif;
+            color: var(--pearly-white); 
+            font-weight: 700; 
+            font-size: 1.6rem; 
+            letter-spacing: 1px; 
+        }
+
+        .nav-links { display: flex; gap: 15px; }
+
+        nav button {
+            background: transparent;
+            color: var(--pearly-white);
+            border: 1px solid var(--antique-silver);
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+        nav button:hover {
+            background: var(--accent); /* Champagne Gold */
+            color: #fff;
+            border-color: var(--accent);
+            transform: translateY(-2px); /* Efecto de levitación */
+        }
+
+        .btn-reset { 
+            background: var(--blush-pink) !important; 
+            border: none; 
+            color: #fff;
+        }
+        
+        .btn-reset:hover {
+            background: #d4a99b !important; /* Blush pink un poco más oscuro al pasar el mouse */
+        }
+
+        /* SECCION */
+        .seccion {
+            display: none;
+            min-height: calc(100vh - 75px);
+            padding: 60px 20px;
+            box-sizing: border-box;
+            animation: fadeIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+            background-image: -moz-linear-gradient();
+        }
+
+        .activa { display: block; }
+
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(15px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+
+        /* PORTADA  */
+        .portada-card {
+            background: var(--surface);
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 60px 50px;
+            text-align: center;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(142, 126, 115, 0.08);
+            border: 1px solid rgba(214, 189, 159, 0.2);
+        }
+
+        .logo-uni { width: 300px; margin-bottom: 25px; }
+        
+        .titulo-master { 
+            color: var(--primary); 
+            font-size: 3rem; 
+            margin: 10px 0; 
+        }
+        
+        .info-box { 
+            margin-top: 40px; 
+            text-align: left; 
+            border-top: 1px solid var(--accent); 
+            padding-top: 30px; 
+        }
+        
+        .info-box p { 
+            font-size: 2rem; 
+            margin: 15px 0; 
+            color: #5a514a;
+        }
+
+        /* DEFINICIONES */
+        .content-wrap { 
+            max-width: 900px; 
+            margin: auto; 
+            background: var(--surface); 
+            padding: 50px; 
+            border-radius: 20px; 
+            line-height: 1.8; 
+            box-shadow: 0 10px 30px rgba(142, 126, 115, 0.05);
+            border: 1px solid rgba(214, 189, 159, 0.2);
+        }
+        
+        .img-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 25px; 
+            margin: 40px 0; 
+        }
+        
+        .img-grid img { 
+            width: 100%; 
+            border-radius: 12px; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06); 
+            transition: transform 0.3s ease;
+        }
+        
+        .img-grid img:hover {
+            transform: scale(1.02); /* Pequeño zoom al pasar el mouse */
+        }
+        
+        .video-container { 
+            position: relative; 
+            padding-bottom: 56.25%; 
+            height: 0; 
+            margin-top: 40px; 
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        
+        .video-container iframe { 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            border: none;
+        }
+
+        /* GRAFO  */
+        #grafo-workspace {
+            width: 100%;
+            height: calc(100vh - 200px);
+            background: var(--pearly-white);
+            border: 1px solid var(--antique-silver);
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            cursor: crosshair;
+            box-shadow: inset 0 0 20px rgba(142, 126, 115, 0.05);
+        }
+
+        canvas { position: absolute; top: 0; left: 0; pointer-events: none; }
+
+        .nodo {
+            position: absolute; 
+            width: 55px; 
+            height: 55px; 
+            background: var(--surface);
+            color: var(--primary); 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center;
+            justify-content: center; 
+            font-weight: 600; 
+            z-index: 100;
+            transform: translate(-50%, -50%); 
+            cursor: pointer; 
+            border: 2px solid var(--accent); /* Borde dorado */
+            box-shadow: 0 6px 15px rgba(142, 126, 115, 0.15); 
+            transition: all 0.2s ease;
+        }
+        
+        .nodo:hover {
+            background: var(--accent);
+            color: white;
+            transform: translate(-50%, -50%) scale(1.1); /* Crece un poquito */
+            box-shadow: 0 8px 20px rgba(142, 126, 115, 0.25);
+        }
+
+        .label-arista {
+            position: absolute; 
+            background: var(--surface); 
+            color: var(--primary);
+            padding: 5px 12px; 
+            border-radius: 20px; 
+            font-size: 12px; 
+            font-weight: 600;
+            transform: translate(-50%, -50%); 
+            z-index: 150; 
+            cursor: pointer;
+            text-align: center; 
+            box-shadow: 0 4px 10px rgba(142, 126, 115, 0.1);
+            border: 1px solid var(--secondary);
+            transition: all 0.2s ease;
+        }
+
+        .label-arista:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .instrucciones-flotantes {
+            background: rgba(142, 126, 115, 0.9); /* Warm taupe translúcido */
+            color: var(--pearly-white); 
+            padding: 12px 25px;
+            border-radius: 30px; 
+            display: inline-block; 
+            margin-top: 20px; 
+            font-size: 0.95rem;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            letter-spacing: 0.5px;
+        }
+</style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-logo">ANALISIS-ALGORITMOS</div>
+        <div class="nav-links">
+            <button onclick="irA('p1')">Portada</button>
+            <button onclick="irA('p2')">Definiciones</button>
+            <button onclick="irA('p3')">Grafo Interactivo</button>
+            <button class="btn-reset" onclick="borrarTodo()">🗑️ Reiniciar</button>
+        </div>
+    </nav>
+
+    <div id="p1" class="seccion activa">
+        <div class="portada-card">
+            <img src="escudo-ucb.png" alt="Logo Universidad" class="logo-uni">
+            <h1 class="titulo-master">Análisis de Algoritmos</h1>
+            <div class="info-box">
+                <p><strong>Materia:</strong> Análisis de Algoritmos</p>
+                <p><strong>Docente:</strong> Ing.Cardenas Miguel Vicente Yamil</p>
+                <p><strong>Estudiante:</strong> Ponce Rubin de Celis Gemina Mayte</p>
+                <p><strong>Universidad:</strong> Catolica Boliviana</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="p2" class="seccion">
+        <div class="content-wrap">
+            <h2>Fundamentos de Algoritmos</h2>
+            <p>En informática, se llaman algoritmos el conjunto de instrucciones sistemáticas y previamente definidas que se utilizan para realizar una determinada tarea. Estas instrucciones están ordenadas y acotadas a manera de pasos a seguir para alcanzar un objetivo.
+
+Todo algoritmo tiene una entrada, conocida como input y una salida, conocida como output,y entre medias, están las instrucciones o secuencia de pasos a seguir. Estos pasos deben estar ordenados y, sobre todo, deben ser una serie finita de operaciones que permitan conseguir una determinada solución.
+
+En el mundo de la programación, todo programa o sistema operativo funciona a través de algoritmos, escritos en un lenguaje de programación que el ordenador pueda entender para ejecutar los pasos o instrucciones de una forma automatizada. A nivel debig data e inteligencia artificial, los algoritmos analizan la información y datos de consumidores y usuarios finales. </p>
+            
+            <div class="img-grid">
+                <img src="https://images.unsplash.com/photo-1516116216624-53e697fedbea?q=80&w=500&auto=format&fit=crop" alt="Estructuras">
+                <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=500&auto=format&fit=crop" alt="Código">
+            </div>
+
+            <h2>Estructuras de Datos: Grafos</h2>
+            <p>Una estructura de datos de grafo se compone de un conjunto finito de nodos (vértices) conectados por enlaces (aristas o arcos) que modelan relaciones complejas, redes y caminos. Son estructuras no lineales y versátiles, usadas en transporte, redes sociales y bases de datos para representar conexiones. Se clasifican por dirección (dirigidos/no dirigidos), pesos (ponderados) o ciclos.</p>
+
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/U3CGMyjzlvM" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <div id="p3" class="seccion" style="text-align: center;">
+        <h2>Simulador de Grafos Dinámico</h2>
+        <div id="grafo-workspace" onclick="crearNodo(event)">
+            <canvas id="lienzo"></canvas>
+        </div>
+        <div class="instrucciones-flotantes">
+            📍 Clic en fondo: Crear Nodo | 🔗 Unir 2 Nodos: Crear Vértice | 🔄 Clic 2 veces mismo nodo: Bucle
+        </div>
+    </div>
+
+<script>
+    let nodos = [];
+    let aristas = [];
+    let seleccionado = null;
+    let contador = 1;
+
+    function irA(id) {
+        document.querySelectorAll('.seccion').forEach(s => s.classList.remove('activa'));
+        document.getElementById(id).classList.add('activa');
+        if(id === 'p3') {
+            setTimeout(ajustarLienzo, 50);
+        }
+    }
+
+    function ajustarLienzo() {
+        const canvas = document.getElementById('lienzo');
+        const workspace = document.getElementById('grafo-workspace');
+        canvas.width = workspace.clientWidth;
+        canvas.height = workspace.clientHeight;
+        dibujar();
+    }
+
+    function crearNodo(e) {
+        if (e.target.id === 'grafo-workspace') {
+            const rect = e.target.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const id = 'N' + (contador++);
+            const div = document.createElement('div');
+            div.className = 'nodo';
+            div.style.left = x + 'px';
+            div.style.top = y + 'px';
+            div.innerText = id;
+            
+            const nodoObj = { id, x, y, el: div };
+            
+            div.onclick = (ev) => {
+                ev.stopPropagation();
+                manejarConexion(nodoObj);
+            };
+
+            document.getElementById('grafo-workspace').appendChild(div);
+            nodos.push(nodoObj);
+        }
+    }
+
+    function manejarConexion(nodo) {
+        if (!seleccionado) {
+            seleccionado = nodo;
+            nodo.el.style.backgroundColor = "var(--gold)";
+            nodo.el.style.color = "var(--primary)";
+        } else {
+            const peso = prompt("Ingrese el peso/atributo del vértice:", "10");
+            if (peso !== null) {
+                aristas.push({ n1: seleccionado, n2: nodo, peso });
+                crearEtiqueta(seleccionado, nodo, peso);
+                dibujar();
+            }
+            seleccionado.el.style.backgroundColor = "var(--primary)";
+            seleccionado.el.style.color = "white";
+            seleccionado = null;
+        }
+    }
+
+    function crearEtiqueta(n1, n2, texto) {
+        const lb = document.createElement('div');
+        lb.className = 'label-arista';
+        
+        if(n1.id === n2.id) {
+            lb.innerHTML = `🔄 ${texto}`;
+            lb.style.left = n1.x + 'px';
+            lb.style.top = (n1.y - 70) + 'px';
+        } else {
+            lb.innerHTML = `${n1.id} → ${n2.id}<br><b>[${texto}]</b>`;
+            lb.style.left = (n1.x + n2.x)/2 + 'px';
+            lb.style.top = (n1.y + n2.y)/2 + 'px';
+        }
+
+        lb.onclick = (e) => {
+            e.stopPropagation();
+            const nuevo = prompt("Editar atributo:", texto);
+            if(nuevo) {
+                lb.innerHTML = n1.id === n2.id ? `🔄 ${nuevo}` : `${n1.id} → ${n2.id}<br><b>[${nuevo}]</b>`;
+            }
+        };
+        document.getElementById('grafo-workspace').appendChild(lb);
+    }
+
+    function dibujar() {
+        const canvas = document.getElementById('lienzo');
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        ctx.strokeStyle = '#1a2a6c';
+        ctx.lineWidth = 3;
+
+        aristas.forEach(a => {
+            if(a.n1.id === a.n2.id) {
+                // Dibujar Bucle
+                ctx.beginPath();
+                ctx.arc(a.n1.x, a.n1.y - 35, 25, 0, Math.PI * 2);
+                ctx.stroke();
+                // Flecha bucle
+                ctx.beginPath();
+                ctx.moveTo(a.n1.x + 15, a.n1.y - 15);
+                ctx.lineTo(a.n1.x + 25, a.n1.y - 10);
+                ctx.lineTo(a.n1.x + 25, a.n1.y - 25);
+                ctx.stroke();
+            } else {
+                // Dibujar Línea
+                ctx.beginPath();
+                ctx.moveTo(a.n1.x, a.n1.y);
+                ctx.lineTo(a.n2.x, a.n2.y);
+                ctx.stroke();
+
+                // Dibujar Flecha de Dirección
+                const angulo = Math.atan2(a.n2.y - a.n1.y, a.n2.x - a.n1.x);
+                const xF = a.n2.x - 28 * Math.cos(angulo); // Ajuste al borde del nodo
+                const yF = a.n2.y - 28 * Math.sin(angulo);
+
+                ctx.fillStyle = '#1a2a6c';
+                ctx.beginPath();
+                ctx.moveTo(xF, yF);
+                ctx.lineTo(xF - 15 * Math.cos(angulo - 0.5), yF - 15 * Math.sin(angulo - 0.5));
+                ctx.lineTo(xF - 15 * Math.cos(angulo + 0.5), yF - 15 * Math.sin(angulo + 0.5));
+                ctx.fill();
+            }
+        });
+    }
+
+    function borrarTodo() {
+        if(confirm("¿Estás seguro de que quieres borrar todo el diseño?")) {
+            const ws = document.getElementById('grafo-workspace');
+            ws.querySelectorAll('.nodo, .label-arista').forEach(el => el.remove());
+            nodos = [];
+            aristas = [];
+            contador = 1;
+            dibujar();
+        }
+    }
+
+    window.onresize = ajustarLienzo;
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+body { font-family: 'Segoe UI', sans-serif; text-align: center; background-color: #f4f4f9; }
+nav { background: #2c3e50; padding: 15px; }
+nav button { background: #42b983; color: white; border: none; padding: 10px 20px; margin: 5px; cursor: pointer; border-radius: 5px; }
+.seccion { padding: 40px; }
+.portada img { width: 150px; }
+
+/* Estilos del Grafo */
+.canvas-grafo { 
+    height: 300px; 
+    margin-top: 30px; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    gap: 20px; 
+    position: relative;
+}
+.nodo { 
+    width: 60px; height: 60px; background: #34495e; color: white; 
+    border-radius: 50%; display: flex; align-items: center; 
+    justify-content: center; font-weight: bold; font-size: 1.2rem;
+}
+.flecha { font-size: 2rem; color: #e74c3c; }
+.info-grafo { 
+    position: absolute; bottom: 10px; background: white; 
+    padding: 10px; border: 1px solid #ccc; border-radius: 8px;
+}
